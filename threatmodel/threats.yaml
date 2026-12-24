@@ -1,0 +1,114 @@
+# FieldGate 1.0 threat register
+# likelihood and impact: 1 (low) .. 3 (high)
+- id: T01
+  element: Modbus/TCP server
+  stride: Tampering
+  threat: Anyone on the plant network writes setpoints that FieldGate forwards to the PLC
+  likelihood: 3
+  impact: 3
+  chapter: 10
+- id: T02
+  element: OPC UA server
+  stride: Tampering
+  threat: Anonymous OPC UA client switches the pump or changes the setpoint
+  likelihood: 3
+  impact: 3
+  chapter: 10
+- id: T03
+  element: OPC UA server
+  stride: Information disclosure
+  threat: Process values are read by anyone without authentication
+  likelihood: 3
+  impact: 1
+  chapter: 10
+- id: T04
+  element: MQTT uplink
+  stride: Information disclosure
+  threat: Broker credentials and process data travel in plain text
+  likelihood: 2
+  impact: 2
+  chapter: 10
+- id: T05
+  element: MQTT uplink
+  stride: Spoofing
+  threat: An attacker impersonates the broker or the device (no server or client authentication)
+  likelihood: 2
+  impact: 2
+  chapter: 11
+- id: T06
+  element: Web interface
+  stride: Spoofing
+  threat: Factory default password admin/admin is never changed
+  likelihood: 3
+  impact: 3
+  chapter: 9
+- id: T07
+  element: Web interface
+  stride: Elevation of privilege
+  threat: Diagnostics page passes user input to a shell that runs as root
+  likelihood: 2
+  impact: 3
+  chapter: 9
+- id: T08
+  element: Update function
+  stride: Tampering
+  threat: Unsigned update packages run arbitrary code as root
+  likelihood: 2
+  impact: 3
+  chapter: 12
+- id: T09
+  element: Debug shell
+  stride: Elevation of privilege
+  threat: Root shell without authentication on port 2323
+  likelihood: 3
+  impact: 3
+  chapter: 9
+- id: T10
+  element: SSH service
+  stride: Spoofing
+  threat: Root login with a password that is the same on every device
+  likelihood: 3
+  impact: 3
+  chapter: 9
+- id: T11
+  element: Firmware image
+  stride: Information disclosure
+  threat: Secrets and keys can be extracted from a downloaded or dumped image
+  likelihood: 3
+  impact: 2
+  chapter: 11
+- id: T12
+  element: Boot chain
+  stride: Tampering
+  threat: A modified kernel or root file system boots without being noticed
+  likelihood: 1
+  impact: 3
+  chapter: 8
+- id: T13
+  element: Software components
+  stride: Elevation of privilege
+  threat: Known vulnerabilities in outdated packages are exploited
+  likelihood: 2
+  impact: 3
+  chapter: 14
+- id: T14
+  element: Gateway daemon
+  stride: Denial of service
+  threat: Malformed or flooding Modbus requests crash the daemon and stop the data flow
+  likelihood: 2
+  impact: 2
+  chapter: 15
+- id: T15
+  element: Whole device
+  stride: Repudiation
+  threat: Changes to setpoints and logins leave no trace
+  likelihood: 3
+  impact: 2
+  chapter: 13
+- id: T16
+  element: Serial console
+  stride: Elevation of privilege
+  threat: Someone with physical access logs in on the serial console
+  likelihood: 1
+  impact: 3
+  accepted: Cabinet is locked; residual risk stated in the security manual (Chapter 17)

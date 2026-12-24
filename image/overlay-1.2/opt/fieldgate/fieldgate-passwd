@@ -1,0 +1,18 @@
+#!/opt/fieldgate/venv/bin/python3
+"""Sets the web admin password at commissioning. Reads it from stdin."""
+import hashlib, os, pwd, secrets, sys
+
+password = sys.stdin.readline().rstrip("\n")
+if len(password) < 12:
+    sys.exit("The password must have at least 12 characters.")
+salt = secrets.token_bytes(16)
+digest = hashlib.scrypt(password.encode(), salt=salt, n=2**14, r=8, p=1)
+path = "/var/lib/fieldgate-web/passwd"
+os.makedirs(os.path.dirname(path), exist_ok=True)
+with open(path + ".new", "w") as f:
+    f.write(f"{salt.hex()}:{digest.hex()}\n")
+web = pwd.getpwnam("fieldgate-web")
+os.chown(path + ".new", web.pw_uid, web.pw_gid)
+os.chmod(path + ".new", 0o600)
+os.replace(path + ".new", path)
+print("Web password set.")

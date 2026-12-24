@@ -1,0 +1,6 @@
+# FieldGate plant network rules. The PLC listens on port 5020 in the lab.
+# FieldGate writes with function codes 16 and 5 only; anything else is suspicious.
+# Suricata counts Modbus addresses from 1: holding register 0 is "address 1".
+alert modbus any any -> any 5020 (msg:"OT Modbus write single register to PLC (not used by FieldGate)"; modbus: function 6; classtype:policy-violation; sid:1000001; rev:1;)
+alert modbus any any -> any 5020 (msg:"OT Modbus setpoint above 85.0 C written to PLC"; modbus: access write holding, address 1, value >850; classtype:attempted-admin; sid:1000002; rev:1;)
+alert modbus any any -> any 5020 (msg:"OT Modbus device identification request (reconnaissance)"; modbus: function 43; classtype:attempted-recon; sid:1000003; rev:1;)

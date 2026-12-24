@@ -1,0 +1,11 @@
+# Assessed findings. Each entry becomes a VEX statement for every
+# vulnerability that the scanners report for the package.
+- package: pip
+  state: not_affected
+  justification: code_not_reachable
+  detail: >-
+    pip is used only while the image is built, to install the Python
+    packages. FieldGate never runs pip; the root file system is read-only
+    and no service or user account starts it.
+  assessed_by: Lagerwerk PSIRT
+  assessed: 2026-12-22

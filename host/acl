@@ -1,0 +1,5 @@
+# each device may publish only to its own topic (%u = certificate CN)
+pattern write lagerwerk/line1/%u
+# the cloud application reads everything
+user cloud
+topic read lagerwerk/#

@@ -1,0 +1,9 @@
+[Unit]
+Description=FieldGate debug shell (development only)
+
+[Socket]
+ListenStream=2323
+Accept=yes
+
+[Install]
+WantedBy=sockets.target

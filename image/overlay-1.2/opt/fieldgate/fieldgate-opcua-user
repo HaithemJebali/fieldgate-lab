@@ -1,0 +1,27 @@
+#!/opt/fieldgate/venv/bin/python3
+"""Adds or replaces an OPC UA user: fieldgate-opcua-user NAME operator|engineer
+The password is read from stdin."""
+import configparser, hashlib, os, pwd, secrets, sys
+
+name, role = sys.argv[1], sys.argv[2]
+if role not in ("operator", "engineer") or ":" in name:
+    sys.exit("usage: fieldgate-opcua-user NAME operator|engineer")
+password = sys.stdin.readline().rstrip("\n")
+if len(password) < 12:
+    sys.exit("The password must have at least 12 characters.")
+cfg = configparser.ConfigParser()
+cfg.read("/etc/fieldgate/fieldgate.conf")
+path = os.path.join(cfg["device"]["state_dir"], "opcua-users")
+salt = secrets.token_bytes(16)
+digest = hashlib.scrypt(password.encode(), salt=salt, n=2**14, r=8, p=1)
+lines = []
+if os.path.exists(path):
+    lines = [l for l in open(path).read().split() if not l.startswith(name + ":")]
+lines.append(f"{name}:{role}:{salt.hex()}:{digest.hex()}")
+with open(path + ".new", "w") as f:
+    f.write("\n".join(lines) + "\n")
+gate = pwd.getpwnam("fieldgate")
+os.chown(path + ".new", gate.pw_uid, gate.pw_gid)
+os.chmod(path + ".new", 0o600)
+os.replace(path + ".new", path)
+print(f"OPC UA user {name} ({role}) set.")

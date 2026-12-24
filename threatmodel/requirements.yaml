@@ -1,0 +1,79 @@
+# FieldGate security requirements, derived from threats.yaml
+- id: SR-01
+  text: The device offers no unauthenticated shell or debug service on any network interface.
+  threats: [T09]
+  cra: "I.I.2(j) limit attack surfaces"
+  iec62443: "CR 7.7 Least functionality"
+  test: test_sr01_no_debug_shell
+- id: SR-02
+  text: Only authenticated and authorized clients can change setpoints or commands.
+  threats: [T01]
+  cra: "I.I.2(d) protection from unauthorised access"
+  iec62443: "CR 1.2, CR 2.1, CR 3.1"
+  test: test_sr02_modbus_write_needs_authentication
+- id: SR-03
+  text: OPC UA offers only signed and encrypted endpoints with user authentication.
+  threats: [T02, T03]
+  cra: "I.I.2(d), (e) confidentiality, (f) integrity"
+  iec62443: "CR 1.1, CR 3.1, CR 4.1"
+  test: test_sr03_opcua_requires_security
+- id: SR-04
+  text: The device has no default passwords; the password is set at commissioning.
+  threats: [T06]
+  cra: "I.I.2(b) secure by default configuration"
+  iec62443: "CR 1.5 Authenticator management"
+  test: test_sr04_no_default_web_password
+- id: SR-05
+  text: Input to the web interface never reaches a shell; services run without root rights.
+  threats: [T07]
+  cra: "I.I.2(k) reduce the impact of an incident"
+  iec62443: "CR 2.1, CR 3.5 Input validation"
+  test: test_sr05_no_command_injection
+- id: SR-06
+  text: SSH accepts only public-key authentication.
+  threats: [T10]
+  cra: "I.I.2(d)"
+  iec62443: "CR 1.1, CR 1.9"
+  test: test_sr06_ssh_no_password_login
+- id: SR-07
+  text: The device installs only updates signed by the manufacturer.
+  threats: [T08]
+  cra: "I.I.2(f) integrity; I.II.7 secure distribution of updates"
+  iec62443: "CR 3.4, EDR 3.10 Support for updates"
+  test: test_sr07_unsigned_update_rejected
+- id: SR-08
+  text: The firmware image contains no passwords, keys or other secrets that are valid on more than one device.
+  threats: [T11]
+  cra: "I.I.2(e) confidentiality"
+  iec62443: "CR 1.5, CR 4.1"
+  test: test_sr08_no_secrets_in_image
+- id: SR-09
+  text: The product is shipped without known exploitable vulnerabilities, verified against its SBOM.
+  threats: [T13]
+  cra: "I.I.2(a) no known exploitable vulnerabilities; I.II.1 SBOM"
+  iec62443: "SVV-3 (62443-4-1), CR 3.4"
+  test: test_sr09_no_known_vulnerabilities
+- id: SR-10
+  text: Logins, configuration changes and setpoint writes are logged with time and source.
+  threats: [T15]
+  cra: "I.I.2(l) recording and monitoring of internal activity"
+  iec62443: "CR 2.8 Auditable events, CR 6.1"
+  test: test_sr10_setpoint_change_is_logged
+- id: SR-11
+  text: The device boots only kernel images signed by the manufacturer and refuses a modified root file system.
+  threats: [T12]
+  cra: "I.I.2(f) integrity of programs"
+  iec62443: "EDR 3.14 Integrity of the boot process, CR 3.4"
+  test: test_sr11_boot_chain_signed
+- id: SR-12
+  text: Device keys are bound to the device's TPM; certificates are checked for revocation.
+  threats: [T05, T11]
+  cra: "I.I.2(d), (e)"
+  iec62443: "CR 1.8 PKI certificates, CR 1.9 strength of public key authentication, CR 1.14 strength of symmetric key authentication"
+  test: test_sr12_revoked_certificate_refused
+- id: SR-13
+  text: Invalid values from the network are rejected and logged; a failure in one part of the daemon restarts it instead of stopping the data flow silently.
+  threats: [T14]
+  cra: "I.I.2(h) availability, resilience against denial of service"
+  iec62443: "CR 3.5 Input validation, CR 7.1 Denial of service protection"
+  test: test_sr13_invalid_values_do_not_stop_the_gateway

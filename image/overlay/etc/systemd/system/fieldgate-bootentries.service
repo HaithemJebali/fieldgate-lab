@@ -1,0 +1,11 @@
+[Unit]
+Description=Create UEFI boot entries for the A/B slots
+ConditionPathExists=/sys/firmware/efi
+RequiresMountsFor=/efi
+
+[Service]
+Type=oneshot
+ExecStart=/opt/fieldgate/fieldgate-bootentries
+
+[Install]
+WantedBy=multi-user.target

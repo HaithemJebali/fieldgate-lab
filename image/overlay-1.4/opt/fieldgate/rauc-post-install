@@ -1,0 +1,16 @@
+#!/bin/sh
+# RAUC post-install handler: install the kernel image for the slot just written
+# into the EFI system partition. The UKI is signed, so the firmware checks it.
+set -eu
+for slot in $RAUC_TARGET_SLOTS; do
+    eval class=\$RAUC_SLOT_CLASS_$slot
+    eval bootname=\$RAUC_SLOT_BOOTNAME_$slot
+    [ "$class" = rootfs ] || continue
+    name=$(echo "$bootname" | tr AB ab)
+    # the target slot is not bootable during the update, so its old image can
+    # go first; the ESP has no room for a temporary copy of a 36 MB image
+    rm -f "/efi/EFI/Linux/fieldgate-$name.efi"
+    cp "$RAUC_BUNDLE_MOUNT_POINT/fieldgate-$name.efi" "/efi/EFI/Linux/fieldgate-$name.efi"
+    sync
+    echo "kernel image for slot $bootname installed"
+done

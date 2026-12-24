@@ -1,0 +1,7 @@
+# FieldGate 1.0 contains a hard-coded MQTT password on purpose (Chapters 6 and 9).
+[extend]
+useDefault = true
+
+[allowlist]
+description = "deliberately insecure lab version"
+paths = ['''^image/overlay-1\.0/''']

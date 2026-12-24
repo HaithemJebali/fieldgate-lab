@@ -1,0 +1,14 @@
+[Unit]
+Description=Mark the booted slot good once the gateway runs
+After=fieldgated.service multi-user.target
+Requires=fieldgated.service
+
+[Service]
+Type=oneshot
+# give the gateway time to fail; systemd restarts it on errors
+ExecStartPre=/usr/bin/sleep 60
+ExecStartPre=/usr/bin/systemctl is-active --quiet fieldgated.service
+ExecStart=/usr/bin/rauc status mark-good
+
+[Install]
+WantedBy=multi-user.target

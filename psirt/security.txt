@@ -1,0 +1,10 @@
+# Lagerwerk Automation - reporting security vulnerabilities
+Contact: mailto:security@lagerwerk.example
+Contact: https://lagerwerk.example/security/report
+Encryption: https://lagerwerk.example/.well-known/psirt-pgp-key.asc
+Policy: https://lagerwerk.example/security/disclosure-policy
+Acknowledgments: https://lagerwerk.example/security/hall-of-fame
+Preferred-Languages: en, de
+Canonical: https://lagerwerk.example/.well-known/security.txt
+CSAF: https://lagerwerk.example/.well-known/csaf/provider-metadata.json
+Expires: 2027-06-30T23:59:59Z

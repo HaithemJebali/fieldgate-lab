@@ -1,0 +1,4 @@
+# root is mounted read-only by the initrd (dm-verity)
+PARTLABEL=data  /var  ext4   defaults,nosuid,nodev        0 2
+tmpfs           /tmp  tmpfs  defaults,nosuid,nodev,mode=1777 0 0
+PARTLABEL=esp   /efi  vfat   umask=0077,nosuid,nodev,noexec 0 2

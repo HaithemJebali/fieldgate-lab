@@ -1,0 +1,7 @@
+[Unit]
+Description=FieldGate debug shell
+
+[Service]
+ExecStart=/bin/sh -i
+StandardInput=socket
+StandardError=socket

@@ -1,0 +1,10 @@
+[Unit]
+Description=FieldGate web interface
+After=fieldgated.service
+
+[Service]
+ExecStart=/opt/fieldgate/webui.py
+Restart=always
+
+[Install]
+WantedBy=multi-user.target

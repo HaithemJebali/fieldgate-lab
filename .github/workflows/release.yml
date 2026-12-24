@@ -1,0 +1,48 @@
+name: FieldGate release pipeline
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "17 4 * * *"            # every night: new CVEs, longer fuzzing
+
+jobs:
+  static:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - run: pip install -r ci/requirements.txt
+      - run: ci/pipeline.sh static
+
+  fuzz:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - run: pip install -r ci/requirements.txt -r image/overlay/opt/fieldgate/requirements.txt
+      - run: ci/pipeline.sh fuzz
+
+  release:
+    needs: [static, fuzz]
+    # build machine with KVM and the test device; holds the signing keys
+    runs-on: [self-hosted, linux, kvm, fieldgate-lab]
+    environment: release              # required reviewers for main
+    steps:
+      - uses: actions/checkout@v4
+      - run: ci/pipeline.sh build
+      - run: ci/pipeline.sh vuln
+      - run: ci/pipeline.sh system
+        env:
+          FG_WEB_PASSWORD: ${{ secrets.FG_WEB_PASSWORD }}
+          FG_SSH_KEY: /etc/fieldgate-ci/ci_key
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: release-evidence
+          path: |
+            image/build/sbom.cdx.json
+            image/build/vex.cdx.json
+            image/build/fieldgate-*.raucb

@@ -1,0 +1,11 @@
+#!/bin/sh
+# RAUC pre-install handler: refuse to install an older version (rollback protection)
+set -eu
+current=$(sed -n 's/^version = //p' /etc/fieldgate/fieldgate.conf)
+new=$(sed -n 's/^version=//p' "$RAUC_BUNDLE_MOUNT_POINT/manifest.raucm")
+newest=$(printf '%s\n%s\n' "$current" "$new" | sort -V | tail -1)
+if [ "$newest" != "$new" ]; then
+    echo "refusing downgrade from $current to $new" >&2
+    exit 1
+fi
+echo "update $current -> $new accepted"

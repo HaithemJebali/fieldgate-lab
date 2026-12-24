@@ -1,0 +1,20 @@
+# Project rules for FieldGate: mistakes we made once and do not want back.
+rules:
+  - id: shell-true
+    message: subprocess with shell=True runs user input in a shell (T07, Chapter 9)
+    languages: [python]
+    severity: ERROR
+    pattern: subprocess.$FUNC(..., shell=True, ...)
+  - id: tls-verification-disabled
+    message: TLS without certificate verification (T04, T05, Chapter 10)
+    languages: [python]
+    severity: ERROR
+    pattern-either:
+      - pattern: $CTX.verify_mode = ssl.CERT_NONE
+      - pattern: ssl._create_unverified_context(...)
+      - pattern: $CLIENT.tls_insecure_set(True)
+  - id: unchecked-register-value
+    message: values from the network go through register_value() before they reach the PLC (T14, Chapter 15)
+    languages: [python]
+    severity: ERROR
+    pattern: store.setValues($FC, $ADDR, [int(...)])

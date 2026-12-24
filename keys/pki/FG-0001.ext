@@ -1,0 +1,4 @@
+basicConstraints=CA:FALSE
+keyUsage=critical,digitalSignature,nonRepudiation,keyEncipherment,dataEncipherment
+extendedKeyUsage=serverAuth,clientAuth
+subjectAltName=URI:urn:lagerwerk:fieldgate:FG-0001,DNS:fieldgate,IP:127.0.0.1

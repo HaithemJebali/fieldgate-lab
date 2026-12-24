@@ -1,0 +1,16 @@
+#!/bin/sh
+# Makes sure the UEFI boot entries A and B exist. Runs at every boot, because
+# firmware may drop an entry, e.g. after a failed boot.
+set -eu
+entry() { efibootmgr | sed -nE "s/^Boot([0-9A-F]{4})\\* $1\\s.*/\\1/p"; }
+fresh=no
+for slot in A B; do
+    [ -n "$(entry $slot)" ] && continue
+    name=$(echo $slot | tr AB ab)
+    efibootmgr -q --create --disk /dev/vda --part 1 --label $slot \
+        --loader "\\EFI\\Linux\\fieldgate-$name.efi"
+    echo "boot entry $slot created"
+    [ $slot = A ] && fresh=yes
+done
+# on a new device, A comes first; later RAUC manages the boot order
+if [ $fresh = yes ]; then efibootmgr -q --bootorder "$(entry A),$(entry B)"; fi

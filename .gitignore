@@ -1,0 +1,25 @@
+# build output and device images
+image/build/
+image-next/
+testdevice/
+bundles/
+*.raw
+*.raucb
+techfile/
+threatmodel/out.txt
+ids/log/
+ids/log-test/
+__pycache__/
+.pytest_cache/
+.venv/
+# downloaded schemas (Chapter 16)
+psirt/schema/
+# private keys and everything generated from them - create your own (Chapters 8 to 12, 16)
+keys/secureboot/
+keys/ssh/
+keys/psirt-gnupg/
+keys/pki/*.pem
+keys/pki/*.csr
+keys/pki/revoked.txt
+keys/update/*.pem
+keys/update/*.csr

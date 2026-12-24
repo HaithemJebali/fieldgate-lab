@@ -1,0 +1,74 @@
+{
+  "document": {
+    "category": "csaf_security_advisory",
+    "csaf_version": "2.0",
+    "title": "FieldGate: invalid OPC UA values stop the gateway (denial of service)",
+    "lang": "en",
+    "distribution": {"tlp": {"label": "WHITE"}},
+    "publisher": {
+      "category": "vendor",
+      "name": "Lagerwerk Automation",
+      "namespace": "https://lagerwerk.example",
+      "contact_details": "security@lagerwerk.example"
+    },
+    "notes": [
+      {"category": "summary", "title": "Summary",
+       "text": "An OPC UA client with write access can send a Setpoint, PumpSpeed or PumpOn value that is not a finite number in the allowed range (NaN, infinity, very large values). FieldGate's poll loop then stops while the services keep running: values are no longer exchanged between the PLC and the plant network, and the HMI shows stale values. Only a restart of the gateway service ends this state."},
+      {"category": "details", "title": "Affected configurations",
+       "text": "Versions 1.2.0 to 1.6.0 require an OPC UA user with the engineer role. Versions before 1.2.0 accept OPC UA writes without authentication."},
+      {"category": "legal_disclaimer", "title": "Terms of use",
+       "text": "This advisory is provided as is, for the information of FieldGate operators."}
+    ],
+    "references": [
+      {"category": "self", "summary": "This advisory",
+       "url": "https://lagerwerk.example/.well-known/csaf/white/2026/lw-sa-2026-001.json"}
+    ],
+    "tracking": {
+      "id": "LW-SA-2026-001",
+      "status": "final",
+      "version": "1",
+      "initial_release_date": "2026-12-22T19:30:00.000Z",
+      "current_release_date": "2026-12-22T19:30:00.000Z",
+      "revision_history": [
+        {"number": "1", "date": "2026-12-22T19:30:00.000Z", "summary": "Initial release"}
+      ],
+      "generator": {"engine": {"name": "hand-written", "version": "1"}}
+    }
+  },
+  "product_tree": {
+    "branches": [{
+      "category": "vendor", "name": "Lagerwerk Automation",
+      "branches": [{
+        "category": "product_name", "name": "FieldGate",
+        "branches": [
+          {"category": "product_version_range", "name": "vers:generic/<1.6.1",
+           "product": {"product_id": "FG-AFFECTED", "name": "FieldGate before 1.6.1"}},
+          {"category": "product_version", "name": "1.6.1",
+           "product": {"product_id": "FG-1.6.1", "name": "FieldGate 1.6.1"}}
+        ]
+      }]
+    }]
+  },
+  "vulnerabilities": [{
+    "title": "Missing validation of OPC UA write values",
+    "cwe": {"id": "CWE-1284", "name": "Improper Validation of Specified Quantity in Input"},
+    "ids": [{"system_name": "Lagerwerk PSIRT", "text": "LW-PSIRT-2026-014"}],
+    "notes": [{"category": "description",
+               "text": "The conversion of OPC UA values into register values raises an exception for NaN and infinity and does not check the range. The exception ends the poll loop task without stopping the process."}],
+    "product_status": {"known_affected": ["FG-AFFECTED"], "fixed": ["FG-1.6.1"]},
+    "scores": [{
+      "products": ["FG-AFFECTED"],
+      "cvss_v3": {"version": "3.1", "vectorString": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:N/I:N/A:H",
+                  "baseScore": 4.9, "baseSeverity": "MEDIUM"}
+    }],
+    "remediations": [
+      {"category": "vendor_fix", "product_ids": ["FG-AFFECTED"],
+       "details": "Update to FieldGate 1.6.1. The update is signed and is installed with the web interface or rauc install.",
+       "url": "https://lagerwerk.example/downloads/fieldgate/1.6.1"},
+      {"category": "workaround", "product_ids": ["FG-AFFECTED"],
+       "details": "Grant the OPC UA engineer role only to engineering stations that need it. If the gateway stops forwarding values, restart it with systemctl restart fieldgated."}
+    ],
+    "threats": [{"category": "impact",
+                 "details": "Loss of the data exchange between PLC and plant network until restart. The PLC keeps its last setpoint."}]
+  }]
+}
